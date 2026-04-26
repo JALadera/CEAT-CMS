@@ -5,7 +5,7 @@
     <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
         <div class="bg-white rounded-lg shadow">
             <div class="px-6 py-4 border-b border-gray-200">
-                <a href="{{ route('advisor.consultations.availability.index') }}" class="text-maroon-600 hover:text-maroon-700 text-sm font-medium">← Back to Availability</a>
+                <a href="{{ route('faculty.consultations.availability.index') }}" class="text-maroon-600 hover:text-maroon-700 text-sm font-medium">← Back to Availability</a>
                 <h1 class="text-2xl font-bold text-gray-900 mt-2">Create Availability Slots</h1>
                 <p class="text-gray-600 mt-1">Add time slots when you're available for consultations</p>
             </div>
@@ -22,7 +22,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('advisor.consultations.availability.store') }}" id="availability-form" class="space-y-6" onsubmit="return validateForm()">
+                <form method="POST" action="{{ route('faculty.consultations.availability.store') }}" id="availability-form" class="space-y-6" onsubmit="return validateForm()">
                     @csrf
 
                     <!-- Recurring Slots Option -->
@@ -187,7 +187,7 @@
 
                     <!-- Form Actions -->
                     <div class="flex justify-end gap-3 pt-6 border-t border-gray-200">
-                        <a href="{{ route('advisor.consultations.availability.index') }}" class="inline-flex items-center px-6 py-2.5 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                        <a href="{{ route('faculty.consultations.availability.index') }}" class="inline-flex items-center px-6 py-2.5 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
                             Cancel
                         </a>
                         <button type="submit" class="inline-flex items-center px-6 py-2.5 bg-gradient-to-r from-maroon-600 to-maroon-700 text-white text-sm font-semibold rounded-lg hover:shadow-lg transition-all duration-300 hover:from-maroon-700 hover:to-maroon-800" id="submit-btn">

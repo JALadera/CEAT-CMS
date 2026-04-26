@@ -93,7 +93,7 @@
 
         {{-- Quick Actions — shortcut cards for common tasks --}}
         <div class="mb-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <a href="{{ route('advisor.consultations.availability.create') }}"
+            <a href="{{ route('faculty.consultations.availability.create') }}"
                 class="bg-white rounded-lg shadow p-6 hover:shadow-lg transition">
                 <div class="flex items-center">
                     <svg class="h-8 w-8 text-tangerine-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -106,7 +106,7 @@
                 </div>
             </a>
 
-            <a href="{{ route('advisor.consultations.availability.index') }}"
+            <a href="{{ route('faculty.consultations.availability.index') }}"
                 class="bg-white rounded-lg shadow p-6 hover:shadow-lg transition">
                 <div class="flex items-center">
                     <svg class="h-8 w-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -120,7 +120,7 @@
                 </div>
             </a>
 
-            <a href="{{ route('advisor.consultations.index', ['status' => 'pending']) }}"
+            <a href="{{ route('faculty.consultations.index', ['status' => 'pending']) }}"
                 class="bg-white rounded-lg shadow p-6 hover:shadow-lg transition">
                 <div class="flex items-center">
                     <svg class="h-8 w-8 text-tangerine-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -149,7 +149,7 @@
                         <p class="text-sm text-gray-600 mt-1">From: {{ $consultation->student->name }}</p>
                         <p class="text-sm text-gray-600">Category: <span class="capitalize">{{ $consultation->category }}</span></p>
                         <div class="mt-3">
-                            <a href="{{ route('advisor.consultations.show', $consultation->id) }}"
+                            <a href="{{ route('faculty.consultations.show', $consultation->id) }}"
                                 class="text-tangerine-600 hover:text-tangerine-700 text-sm font-medium">Review Request →</a>
                         </div>
                     </div>
@@ -171,7 +171,7 @@
                         <p class="text-sm text-gray-600 mt-1">Student: {{ $consultation->student->name }}</p>
                         <p class="text-sm text-gray-600">Scheduled: {{ $consultation->scheduled_at->format('M d, Y \a\t h:i A') }}</p>
                         <div class="mt-3">
-                            <a href="{{ route('advisor.consultations.show', $consultation->id) }}"
+                            <a href="{{ route('faculty.consultations.show', $consultation->id) }}"
                                 class="text-tangerine-600 hover:text-tangerine-700 text-sm font-medium">View Details →</a>
                         </div>
                     </div>

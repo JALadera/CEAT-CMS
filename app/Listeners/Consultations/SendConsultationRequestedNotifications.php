@@ -12,6 +12,8 @@ class SendConsultationRequestedNotifications
 {
     public function handle(ConsultationCreated $event): void
     {
+        \Log::info('SendConsultationRequestedNotifications listener triggered', ['consultation_id' => $event->consultation->id]);
+
         // Notify student that request was submitted
         $event->consultation->student->notify(
             new ConsultationRequestedNotification($event->consultation)

@@ -5,7 +5,7 @@
     <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
         <div class="bg-white rounded-lg shadow">
             <div class="px-6 py-4 border-b border-gray-200">
-                <a href="{{ route('advisor.consultations.availability.index') }}" class="text-maroon-600 hover:text-maroon-700 text-sm font-medium">← Back to Availability</a>
+                <a href="{{ route('faculty.consultations.availability.index') }}" class="text-maroon-600 hover:text-maroon-700 text-sm font-medium">← Back to Availability</a>
                 <h1 class="text-2xl font-bold text-gray-900 mt-2">Edit Availability Slot</h1>
             </div>
 
@@ -21,7 +21,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('advisor.consultations.availability.update', $slot->id) }}" class="space-y-6">
+                <form method="POST" action="{{ route('faculty.consultations.availability.update', $slot->id) }}" class="space-y-6">
                     @csrf
                     @method('PATCH')
 
@@ -91,7 +91,7 @@
 
                     <!-- Form Actions -->
                     <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
-                        <a href="{{ route('advisor.consultations.availability.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+                        <a href="{{ route('faculty.consultations.availability.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
                             Cancel
                         </a>
                         <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-maroon-600 hover:bg-maroon-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-maroon-500">

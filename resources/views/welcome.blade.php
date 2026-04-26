@@ -1,7 +1,7 @@
 {{-- Landing Page
-     The primary public entry point for CEAT.
-     Features a hero carousel, recent news, featured research, and a CTA section.
-     Themed with tangerine, white, and gray.
+The primary public entry point for CEAT.
+Features a hero carousel, recent news, featured research, and a CTA section.
+Themed with tangerine, white, and gray.
 --}}
 @extends('layouts.public')
 
@@ -10,19 +10,29 @@
 @endphp
 
 <style>
-    [x-cloak] { display: none !important; }
-    
+    [x-cloak] {
+        display: none !important;
+    }
+
     .gradient-mesh {
         /* Tangerine tinted mesh background */
         background: linear-gradient(-45deg, rgba(255, 107, 0, 0.05), rgba(204, 82, 0, 0.05), rgba(255, 138, 51, 0.03));
         background-size: 400% 400%;
         animation: mesh 15s ease infinite;
     }
-    
+
     @keyframes mesh {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
     }
 
     .card-hover {
@@ -43,26 +53,26 @@
 
     <!-- Video Hero Section -->
     <section class="relative w-full bg-black" style="margin-top: 0; padding: 0;">
-        <div style="position: relative; width: 100%; height: 700px; display: flex; align-items: center; justify-content: center;">
+        <div
+            style="position: relative; width: 100%; height: 700px; display: flex; align-items: center; justify-content: center;">
             <!-- Video Background -->
-            <video 
-                autoplay 
-                muted 
-                loop 
-                playsinline
-                controls
+            <video autoplay muted loop playsinline controls
                 style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
                 <source src="{{ asset('videos/ceat-vid.mp4') }}" type="video/mp4">
-                <p>Your browser doesn't support HTML5 video. Here is a <a href="{{ asset('videos/ceat-vid.mp4') }}">link to the video</a> instead.</p>
+                <p>Your browser doesn't support HTML5 video. Here is a <a href="{{ asset('videos/ceat-vid.mp4') }}">link to
+                        the video</a> instead.</p>
             </video>
-            
+
             <!-- Overlay Gradient -->
-            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.3), transparent); z-index: 10;"></div>
-            
+            <div
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.3), transparent); z-index: 10;">
+            </div>
+
             <!-- Content Overlay -->
             <div style="position: relative; z-index: 20; text-align: center; color: white;">
                 <h1 style="font-size: 3.75rem; font-weight: 900; margin-bottom: 1rem;">Welcome to CEAT</h1>
-                <p style="font-size: 1.5rem; color: rgba(255,255,255,0.9); margin: 0 auto; max-width: 42rem;">Center of Excellence in Advanced Technology</p>
+                <p style="font-size: 1.5rem; color: rgba(255,255,255,0.9); margin: 0 auto; max-width: 42rem;">Center of
+                    Excellence in Advanced Technology</p>
             </div>
         </div>
     </section>
@@ -73,7 +83,9 @@
         <div class="absolute top-0 left-1/4 w-96 h-96 bg-tangerine-500/5 rounded-full blur-3xl"></div>
 
         <!-- Dark background positioned left, extending 70% to right -->
-        <div class="absolute left-0" style="background-color: rgba(0, 1, 4, 0.9); border-radius:0 30px 30px 0; width: 70%; height: 350px; top: 180px;"></div>
+        <div class="absolute left-0"
+            style="background-color: rgba(0, 1, 4, 0.9); border-radius:0 30px 30px 0; width: 70%; height: 350px; top: 180px;">
+        </div>
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Section Title - Centered Full Width -->
@@ -85,367 +97,322 @@
         </div>
 
         <!-- News Cards Section - Outside the centered container to align left -->
-        <div class="relative z-10 pl-12 sm:pl-16 lg:pl-20 pt-8 pr-4 sm:pr-6 lg:pr-8"> 
+        <div class="relative z-10 pl-12 sm:pl-16 lg:pl-20 pt-8 pr-4 sm:pr-6 lg:pr-8">
             <div class="flex gap-8 items-start" style="width: 100%; max-width: none;">
                 <!-- Recent News Cards Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-3" style="width: 75%; gap: 60px;">
-                @if($newsCards->isNotEmpty())
-                    @foreach($newsCards->take(3) as $index => $news)
-                        <a href="{{ route('view.news.show', $news) }}" class="group block h-full">
-                            <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100 hover:border-tangerine-200 flex flex-col" style="border-right: 4px solid #FF6B00; border-top-left-radius: 12px; border-top-right-radius: 12px; height: 280px; width: 260px;">
-                                <!-- Image Section -->
-                                @if($news->getFeaturedImageUrl())
-                                    <div class="h-24 overflow-hidden relative bg-gray-900 flex items-center justify-center">
-                                        <img src="{{ $news->getFeaturedImageUrl() }}" alt="{{ $news->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    @if($newsCards->isNotEmpty())
+                        @foreach($newsCards->take(3) as $index => $news)
+                            <a href="{{ route('view.news.show', $news) }}" class="group block h-full">
+                                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100 hover:border-tangerine-200 flex flex-col"
+                                    style="border-right: 4px solid #FF6B00; border-top-left-radius: 12px; border-top-right-radius: 12px; height: 280px; width: 260px;">
+                                    <!-- Image Section -->
+                                    @if($news->getFeaturedImageUrl())
+                                        <div class="h-24 overflow-hidden relative bg-gray-900 flex items-center justify-center">
+                                            <img src="{{ $news->getFeaturedImageUrl() }}" alt="{{ $news->title }}"
+                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                        </div>
+                                    @else
+                                        <div class="h-24 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                                            <div class="text-4xl text-white/30">◈</div>
+                                        </div>
+                                    @endif
+                                    <!-- Content Section -->
+                                    <div class="p-4 flex-grow flex flex-col">
+                                        <div class="text-gray-600 text-sm font-semibold mb-2">
+                                            {{ $news->published_at?->format('F d, Y') }}
+                                        </div>
+                                        <h4
+                                            class="text-base font-bold text-gray-900 hover:text-tangerine-600 transition-colors line-clamp-2">
+                                            {{ $news->title }}</h4>
                                     </div>
-                                @else
-                                    <div class="h-24 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
-                                        <div class="text-4xl text-white/30">◈</div>
-                                    </div>
-                                @endif
-                                <!-- Content Section -->
-                                <div class="p-4 flex-grow flex flex-col">
-                                    <div class="text-gray-600 text-sm font-semibold mb-2">
-                                        {{ $news->published_at?->format('F d, Y') }}
-                                    </div>
-                                    <h4 class="text-base font-bold text-gray-900 hover:text-tangerine-600 transition-colors line-clamp-2">{{ $news->title }}</h4>
                                 </div>
-                            </div>
-                        </a>
-                    @endforeach
-                @else
-                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 text-center md:col-span-3">
-                        <p class="text-gray-500 text-sm">Check back soon for latest updates</p>
-                    </div>
-                @endif
+                            </a>
+                        @endforeach
+                    @else
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 text-center md:col-span-3">
+                            <p class="text-gray-500 text-sm">Check back soon for latest updates</p>
+                        </div>
+                    @endif
                 </div>
 
                 <!-- Archived News Section (Right Gap) -->
-@if($archivedNews->isNotEmpty())
-    <div style="width: 25%; flex-shrink: 0; margin-top: -50px;">
-        
-        <!-- Single Container -->
-        <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden" style="border-top: 6px solid #FF6B00;">
-            
-            @foreach($archivedNews as $index => $news)
-                <a href="{{ route('view.news.show', $news) }}" class="block group">
-                    
-                    <div class="p-6">
-                        <!-- Date -->
-                        <div class="text-orange-400 text-sm italic mb-3">
-                            {{ $news->published_at?->format('F d, Y') }}
-                        </div>
+                @if($archivedNews->isNotEmpty())
+                    <div style="width: 25%; flex-shrink: 0; margin-top: -50px;">
 
-                        <!-- Title -->
-                        <h5 class="text-base font-bold text-gray-900 leading-snug group-hover:text-orange-600 transition-colors">
-                            {{ $news->title }}
-                        </h5>
+                        <!-- Single Container -->
+                        <div class="bg-gray-100 rounded-lg shadow-md overflow-hidden" style="border-top: 6px solid #FF6B00;">
 
-                        <!-- Read More -->
-                        <div class="mt-3 text-orange-500 text-sm font-semibold tracking-wide">
-                            READ MORE →
+                            @foreach($archivedNews as $index => $news)
+                                <a href="{{ route('view.news.show', $news) }}" class="block group">
+
+                                    <div class="p-6">
+                                        <!-- Date -->
+                                        <div class="text-orange-400 text-sm italic mb-3">
+                                            {{ $news->published_at?->format('F d, Y') }}
+                                        </div>
+
+                                        <!-- Title -->
+                                        <h5
+                                            class="text-base font-bold text-gray-900 leading-snug group-hover:text-orange-600 transition-colors">
+                                            {{ $news->title }}
+                                        </h5>
+
+                                        <!-- Read More -->
+                                        <div class="mt-3 text-orange-500 text-sm font-semibold tracking-wide">
+                                            READ MORE →
+                                        </div>
+                                    </div>
+
+                                    <!-- Divider (except last item) -->
+                                    @if(!$loop->last)
+                                        <div class="border-t border-gray-300 mx-6"></div>
+                                    @endif
+
+                                </a>
+                            @endforeach
+
                         </div>
                     </div>
-
-                    <!-- Divider (except last item) -->
-                    @if(!$loop->last)
-                        <div class="border-t border-gray-300 mx-6"></div>
-                    @endif
-
-                </a>
-            @endforeach
-
-        </div>
-    </div>
-@endif
+                @endif
             </div>
         </div>
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center" style="margin-top: 1rem;">
                 {{-- View All News CTA — swaps to tangerine when hovered --}}
-                <a href="{{ route('view.news') }}" class="inline-flex items-center px-8 py-3 font-bold rounded-xl transition-all duration-300" style="background-color: transparent; border: 2px solid #000000; color: #000000; display: inline-flex; align-items: center;" onmouseover="this.style.backgroundColor='#FF6B00'; this.style.borderColor='#FF6B00'; this.style.color='white';" onmouseout="this.style.backgroundColor='transparent'; this.style.borderColor='#000000'; this.style.color='#000000';">
+                <a href="{{ route('view.news') }}"
+                    class="inline-flex items-center px-8 py-3 font-bold rounded-xl transition-all duration-300"
+                    style="background-color: transparent; border: 2px solid #000000; color: #000000; display: inline-flex; align-items: center;"
+                    onmouseover="this.style.backgroundColor='#FF6B00'; this.style.borderColor='#FF6B00'; this.style.color='white';"
+                    onmouseout="this.style.backgroundColor='transparent'; this.style.borderColor='#000000'; this.style.color='#000000';">
                     View All News →
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Featured Research Section -->
-    <section class="py-24 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-700 relative overflow-hidden">
-        <!-- Modern Gradient Overlays -->
-        <div class="absolute top-0 right-0 w-1/3 h-96 bg-gradient-to-b from-tangerine-500/20 to-transparent rounded-full blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 w-1/3 h-96 bg-gradient-to-t from-white/10 to-transparent rounded-full blur-3xl"></div>
-        
-        <!-- Animated Grid Pattern -->
-        <div class="absolute inset-0 opacity-5">
-            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <defs>
-                    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
-                        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5"/>
-                    </pattern>
-                </defs>
-                <rect width="100" height="100" fill="url(#grid)" />
-            </svg>
+    <!-- Featured Research Carousel Section -->
+    <section class="py-20 relative" style="background-color: #f9fafb; overflow: hidden;">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+            <div class="flex items-end justify-between">
+                <div>
+                    <p class="text-xs font-black uppercase tracking-widest mb-2" style="color: #f05a22;">Featured</p>
+                    <h2 class="text-4xl sm:text-5xl font-black text-gray-900 leading-tight">Research Centers</h2>
+                </div>
+                <a href="{{ route('view.research.all') }}"
+                    class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-gray-900 transition-colors">
+                    View All
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
         </div>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" x-data="{ 
-            currentGalleryImage: 0,
-            featuredItems: @json($allFeaturedResearch),
-            debug: true
-        }" x-cloak>
-            @if($allFeaturedResearch->isNotEmpty())
-                <!-- Section Header -->
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight">
-                        Featured Research
-                    </h2>
-                    <p class="text-lg sm:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed backdrop-blur-sm">
-                        <template x-if="featuredItems[currentGalleryImage]">
-                            <span x-text="(featuredItems[currentGalleryImage].featured_description || featuredItems[currentGalleryImage].description || '').substring(0, 300)"></span>
-                        </template>
-                        <template x-if="!featuredItems[currentGalleryImage]">
-                            @if($featuredResearch->featured_description)
-                                {{ Str::limit(html_entity_decode(strip_tags($featuredResearch->featured_description)), 300) }}
-                            @else
-                                {{ Str::limit(html_entity_decode(strip_tags($featuredResearch->description)), 300) }}
-                            @endif
-                        </template>
-                    </p>
-                </div>
+        @if($allFeaturedResearch->isNotEmpty())
 
-                <!-- Featured Research Card - Modern Design -->
-                <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-                    <!-- Image Section with Float Effect -->
-                    <div class="relative group flex flex-col gap-6">
-                        <!-- Decorative Float Border (Behind) -->
-                        <div class="absolute -top-4 -left-4 w-32 h-32 border-2 border-white/10 rounded-3xl hidden lg:block"></div>
-                        
-                        <!-- Main Image -->
-                        <div class="w-full">
-                            <div class="relative h-96 sm:h-[500px] rounded-3xl overflow-hidden shadow-2xl">
-                                <!-- Dynamic Main Image -->
-                                <img id="mainFeatureImage" 
-                                     src=""
-                                     alt="Featured Research"
-                                     class="w-full h-full object-cover transition-transform duration-700"
-                                     onerror="this.style.display='none'">
-                                
-                                <!-- Fallback Gradient -->
-                                <div id="mainFeatureGradient" class="absolute inset-0 w-full h-full bg-gradient-to-br from-tangerine-500 to-gray-800 flex items-center justify-center relative">
-                                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-                                    <div class="text-center relative z-10">
-                                        <div class="text-7xl mb-4 animate-bounce">⚗️</div>
-                                        <p class="text-white/80 font-medium text-lg" id="fallbackText">Research Initiative</p>
+            {{-- Carousel outer wrapper (keeps nav buttons visible) --}}
+            <div class="relative px-12 sm:px-16" id="rcWrapper">
+
+                {{-- Track container --}}
+                <div class="overflow-hidden" id="rcContainer">
+                    <div class="flex" id="rcTrack"
+                        style="gap: 20px; will-change: transform; transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);">
+                        @foreach($allFeaturedResearch as $index => $research)
+                            <div class="rc-slide flex-shrink-0" data-index="{{ $index }}" data-slug="{{ $research->slug }}"
+                                style="cursor: pointer; transition: opacity 0.4s ease, width 0.4s ease;">
+
+                                {{-- Image card --}}
+                                <div style="border-radius: 16px; overflow: hidden; aspect-ratio: 16/9; background: #111;">
+                                    @if($research->featured_image)
+                                        <img src="/storage/{{ $research->featured_image }}" alt="{{ $research->name }}"
+                                            class="w-full h-full object-cover" style="transition: transform 0.6s ease;"
+                                            onmouseover="this.style.transform='scale(1.04)'"
+                                            onmouseout="this.style.transform='scale(1)'" loading="lazy">
+                                    @else
+                                        <div class="w-full h-full flex items-center justify-center"
+                                            style="background: linear-gradient(135deg, #f05a22, #cc4400 50%, #1a1a2e);">
+                                            <div class="text-center text-white px-6">
+                                                <div class="text-5xl mb-3">⚗️</div>
+                                                <p class="font-bold text-lg leading-snug">{{ $research->name }}</p>
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
+
+                                {{-- Caption --}}
+                                <div class="rc-caption mt-4 flex items-start gap-3" style="transition: opacity 0.4s ease;">
+                                    <div class="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center mt-0.5"
+                                        style="background: #fff3ee; border: 2px solid #f05a22;">
+                                        <div class="w-2.5 h-2.5 rounded-full" style="background: #f05a22;"></div>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-900 text-sm leading-snug"
+                                            style="max-width: 280px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                                            {{ $research->name }}
+                                        </p>
+                                        <p class="text-xs text-gray-400 mt-0.5">
+                                            {{ $research->department?->name ?? 'Research Center' }} ·
+                                            {{ $research->created_at->format('M d, Y') }}
+                                        </p>
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- Gallery Thumbnails - Always show 5 slots -->
-                            @if($allFeaturedResearch->isNotEmpty())
-                                <div class="flex gap-2 mt-4 w-full" id="galleryThumbnails">
-                                    @foreach($allFeaturedResearch as $index => $research)
-                                        <button data-index="{{ $index }}" 
-                                                @click="currentGalleryImage = {{ $index }}; updateToResearch({{ $index }})" 
-                                                class="flex-1 aspect-square rounded-lg overflow-hidden border-2 transition-colors duration-300 min-w-0"
-                                                style="border-color: {{ $index === 0 ? '#FF6B00' : 'rgba(255, 255, 255, 0.3)' }}">
-                                            @if($research->featured_image)
-                                                <img src="/storage/{{ $research->featured_image }}" 
-                                                     alt="Gallery {{ $index + 1 }}" 
-                                                     class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
-                                            @else
-                                                <div class="w-full h-full bg-white/5 flex items-center justify-center">
-                                                    <span class="text-white/50 text-xs font-semibold">{{ $index + 1 }}</span>
-                                                </div>
-                                            @endif
-                                        </button>
-                                    @endforeach
-                                    <!-- Empty placeholder slots up to 5 -->
-                                    @for($i = $allFeaturedResearch->count(); $i < 5; $i++)
-                                        <div class="flex-1 aspect-square rounded-lg border-2 border-white/20 min-w-0 bg-white/5">
-                                        </div>
-                                    @endfor
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-
-                    <!-- Content Section with Modern Styling -->
-                    <div class="flex flex-col justify-center space-y-6">
-                        <!-- Department Tag -->
-                        <div class="inline-flex items-center gap-3 w-fit">
-                            <div class="w-3 h-3 bg-gradient-to-r from-tangerine-400 to-tangerine-500 rounded-full"></div>
-                            <span class="text-sm font-bold text-tangerine-300 uppercase tracking-widest" 
-                                  id="featureDept">
-                                @if($featuredResearch?->department)
-                                    {{ $featuredResearch->department->name }}
-                                @else
-                                    Department
-                                @endif
-                            </span>
-                            <div class="flex-grow flex gap-1">
-                                <div class="w-1 h-1 bg-tangerine-400 rounded-full"></div>
-                                <div class="w-1 h-1 bg-tangerine-400 rounded-full opacity-50"></div>
-                            </div>
-                        </div>
-
-                        <!-- Title -->
-                        <h3 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight" id="featureTitle">
-                            @if($featuredResearch)
-                                {{ $featuredResearch->name }}
-                            @else
-                                Featured Research
-                            @endif
-                        </h3>
-
-                        <!-- Description -->
-                        <p class="text-base sm:text-lg text-white/80 leading-relaxed" id="featureDesc">
-                            @if($featuredResearch)
-                                @if($featuredResearch->featured_description)
-                                    {{ Str::limit(Str::squish(html_entity_decode(strip_tags($featuredResearch->featured_description))), 300) }}
-                                @else
-                                    {{ Str::limit(Str::squish(html_entity_decode(strip_tags($featuredResearch->description))), 300) }}
-                                @endif
-                            @else
-                                Research description
-                            @endif
-                        </p>
-
-                        <!-- Modern Info Cards -->
-                        <div class="grid grid-cols-2 gap-4 mt-6">
-                            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/15 hover:border-tangerine-400/50 transition-all duration-300">
-                                <div class="text-xs font-bold text-tangerine-300 mb-2 uppercase tracking-wider">Director</div>
-                                <p class="text-sm text-white font-semibold truncate" id="featureDirector">
-                                    {{ $featuredResearch?->director ?? 'N/A' }}
-                                </p>
-                            </div>
-                            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/15 hover:border-tangerine-400/50 transition-all duration-300">
-                                <div class="text-xs font-bold text-tangerine-300 mb-2 uppercase tracking-wider">Email</div>
-                                <p class="text-sm text-white font-semibold truncate" id="featureEmail">
-                                    {{ $featuredResearch?->contact_email ?? 'N/A' }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- CTA Buttons - Modern Design -->
-                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
-                            <a href="javascript:void(0)" onclick="exploreResearch(currentGalleryImage)" class="px-8 py-4 bg-gradient-to-r from-tangerine-500 to-tangerine-600 text-white font-bold rounded-2xl hover:shadow-2xl hover:shadow-tangerine-500/40 hover:scale-105 transition-all duration-300 text-center border border-tangerine-400/50 group relative overflow-hidden cursor-pointer">
-                                <span class="relative z-10 flex items-center justify-center gap-2">
-                                    Explore Research
-                                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                                    </svg>
-                                </span>
-                            </a>
-                            <a href="{{ route('view.research.all') }}" class="px-8 py-4 bg-white/10 backdrop-blur-md text-white font-bold rounded-2xl hover:bg-white/20 hover:scale-105 transition-all duration-300 border border-white/30 hover:border-white/50 text-center">
-                                View All Research
-                            </a>
-                        </div>
-
-                        <!-- Accent Line -->
-                        <div class="h-1 w-16 bg-gradient-to-r from-tangerine-500 to-transparent rounded-full mt-4"></div>
+                        @endforeach
                     </div>
                 </div>
-            @else
-                <!-- Empty State - Modern Design -->
-                <div class="text-center py-20">
-                    <div class="w-20 h-20 bg-white/10 backdrop-blur-md rounded-3xl flex items-center justify-center mx-auto mb-6 text-4xl border border-white/20">⚗️</div>
-                    <p class="text-white/70 text-xl font-semibold">No featured research center yet. Stay tuned!</p>
-                </div>
-            @endif
+
+                {{-- Prev Button --}}
+                <button id="rcPrev" aria-label="Previous" onclick="rcNav(-1)"
+                    style="position:absolute; top: 33%; left: 4px; transform: translateY(-50%); width:44px; height:44px; border-radius:50%; background:white; border:1.5px solid #e5e7eb; box-shadow:0 4px 12px rgba(0,0,0,0.12); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s; z-index:10;"
+                    onmouseover="this.style.background='#f05a22';this.style.color='white';this.style.borderColor='#f05a22';"
+                    onmouseout="this.style.background='white';this.style.color='inherit';this.style.borderColor='#e5e7eb';">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+
+                {{-- Next Button --}}
+                <button id="rcNext" aria-label="Next" onclick="rcNav(1)"
+                    style="position:absolute; top: 33%; right: 4px; transform: translateY(-50%); width:44px; height:44px; border-radius:50%; background:white; border:1.5px solid #e5e7eb; box-shadow:0 4px 12px rgba(0,0,0,0.12); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s; z-index:10;"
+                    onmouseover="this.style.background='#f05a22';this.style.color='white';this.style.borderColor='#f05a22';"
+                    onmouseout="this.style.background='white';this.style.color='inherit';this.style.borderColor='#e5e7eb';">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+
+            {{-- Dot indicators --}}
+            <div class="flex justify-center gap-2 mt-8" id="rcDots">
+                @foreach($allFeaturedResearch as $index => $research)
+                    <button onclick="rcGoTo({{ $index }})" class="rc-dot" aria-label="Slide {{ $index + 1 }}"
+                        style="height:8px; border-radius:99px; border:none; cursor:pointer; transition:all 0.3s ease; {{ $index === 0 ? 'width:24px; background:#f05a22;' : 'width:8px; background:#d1d5db;' }}">
+                    </button>
+                @endforeach
+            </div>
+
+        @else
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+                <div class="w-16 h-16 rounded-2xl bg-gray-100 flex items-center justify-center mx-auto mb-4 text-3xl">⚗️</div>
+                <p class="text-gray-400 font-medium">No featured research centers yet. Check back soon!</p>
+            </div>
+        @endif
+
+        {{-- Mobile view-all --}}
+        <div class="sm:hidden text-center mt-6">
+            <a href="{{ route('view.research.all') }}" class="text-sm font-bold" style="color:#f05a22;">
+                View All Research →
+            </a>
         </div>
     </section>
 
     <script>
-        // Store featured research items in global scope
-        const featuredResearchData = @json($allFeaturedResearch);
-        let currentGalleryIndex = 0;
-        
-        // Function to clean text thoroughly
-        function cleanText(text) {
-            if (!text) return '';
-            return text
-                // Decode HTML entities
-                .replace(/&nbsp;/g, ' ')
-                .replace(/&quot;/g, '"')
-                .replace(/&#39;/g, "'")
-                .replace(/&amp;/g, '&')
-                .replace(/&lt;/g, '<')
-                .replace(/&gt;/g, '>')
-                // Remove multiple spaces
-                .replace(/\s+/g, ' ')
-                // Trim
-                .trim();
-        }
-        
-        // Function to update featured research content when thumbnail is clicked
-        function updateToResearch(index) {
-            // Update thumbnail borders
-            const thumbnails = document.querySelectorAll('#galleryThumbnails button');
-            thumbnails.forEach((btn, idx) => {
-                btn.style.borderColor = idx === index ? '#FF6B00' : 'rgba(255, 255, 255, 0.3)';
-            });
-            
-            // Update Alpine component's currentGalleryImage
-            const alpineEl = document.querySelector('[x-data*="currentGalleryImage"]');
-            if (alpineEl && alpineEl.__x) {
-                alpineEl.__x.$data.currentGalleryImage = index;
-            }
-            
-            currentGalleryIndex = index;
-            
-            if (!featuredResearchData || !featuredResearchData[index]) return;
-            
-            const item = featuredResearchData[index];
-            
-            // Update main image
-            const mainImg = document.getElementById('mainFeatureImage');
-            const gradient = document.getElementById('mainFeatureGradient');
-            if (mainImg && item.featured_image) {
-                mainImg.src = `/storage/${item.featured_image}`;
-                mainImg.style.display = 'block';
-                if (gradient) gradient.style.display = 'none';
-            } else {
-                if (mainImg) mainImg.style.display = 'none';
-                if (gradient) gradient.style.display = 'flex';
-                if (gradient) document.getElementById('fallbackText').textContent = item.name || 'Research Initiative';
-            }
-            
-            // Update content fields with cleaned text
-            const deptEl = document.getElementById('featureDept');
-            const titleEl = document.getElementById('featureTitle');
-            const descEl = document.getElementById('featureDesc');
-            const directorEl = document.getElementById('featureDirector');
-            const emailEl = document.getElementById('featureEmail');
-            
-            if (deptEl) deptEl.textContent = cleanText(item.department?.name || 'Department');
-            if (titleEl) titleEl.textContent = cleanText(item.name || 'Featured Research');
-            
-            // Use the pre-cleaned description from the model accessor
-            const desc = item.clean_featured_description || item.clean_description || 'Research description';
-            const cleanedDesc = desc.substring(0, 300);
-            if (descEl) descEl.textContent = cleanedDesc;
-            
-            if (directorEl) directorEl.textContent = cleanText(item.director || 'N/A');
-            if (emailEl) emailEl.textContent = cleanText(item.contact_email || 'N/A');
-        }
-        
-        // Function to navigate to research detail page
-        function exploreResearch(index) {
-            if (!featuredResearchData || !featuredResearchData[index]) return;
-            const slug = featuredResearchData[index].slug;
-            if (slug) {
-                window.location.href = `/research/${slug}`;
-            }
-        }
+        (function () {
+            var current = 0;
+            var track = document.getElementById('rcTrack');
+            var container = document.getElementById('rcContainer');
+            var slides = document.querySelectorAll('.rc-slide');
+            var dots = document.querySelectorAll('.rc-dot');
+            var total = slides.length;
+            if (!track || total === 0) return;
 
-        // Initialize with first item on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            if (featuredResearchData && featuredResearchData.length > 0) {
-                updateToResearch(0);
+            var GAP = 20;
+
+            function getWidths() {
+                var cw = container.offsetWidth;
+                var isMobile = window.innerWidth < 640;
+                var isTablet = window.innerWidth < 1024;
+                var activeRatio = isMobile ? 0.82 : (isTablet ? 0.60 : 0.54);
+                var inactiveRatio = isMobile ? 0.36 : (isTablet ? 0.22 : 0.20);
+                return {
+                    active: Math.round(cw * activeRatio),
+                    inactive: Math.round(cw * inactiveRatio),
+                    cw: cw
+                };
             }
-        });
+
+            function update() {
+                var w = getWidths();
+
+                // Set widths + opacity
+                slides.forEach(function (slide, i) {
+                    var isActive = i === current;
+                    slide.style.width = (isActive ? w.active : w.inactive) + 'px';
+                    slide.style.opacity = isActive ? '1' : '0.6';
+                    var cap = slide.querySelector('.rc-caption');
+                    if (cap) cap.style.opacity = isActive ? '1' : '0.45';
+                });
+
+                // Compute translate so active card is centered
+                var offsetBefore = 0;
+                for (var j = 0; j < current; j++) {
+                    offsetBefore += w.inactive + GAP;
+                }
+                var translate = w.cw / 2 - offsetBefore - w.active / 2;
+                track.style.transform = 'translateX(' + translate + 'px)';
+
+                // Dots
+                dots.forEach(function (dot, i) {
+                    dot.style.background = i === current ? '#f05a22' : '#d1d5db';
+                    dot.style.width = i === current ? '24px' : '8px';
+                });
+            }
+
+            window.rcGoTo = function (index) {
+                current = ((index % total) + total) % total;
+                update();
+            };
+
+            window.rcNav = function (dir) {
+                rcGoTo(current + dir);
+            };
+
+            // Click slide: if active → navigate; if inactive → activate
+            slides.forEach(function (slide) {
+                slide.addEventListener('click', function () {
+                    var idx = parseInt(slide.dataset.index);
+                    if (idx === current) {
+                        var slug = slide.dataset.slug;
+                        if (slug) window.location.href = '/research/' + slug;
+                    } else {
+                        rcGoTo(idx);
+                    }
+                });
+            });
+
+            // Keyboard
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') rcNav(-1);
+                if (e.key === 'ArrowRight') rcNav(1);
+            });
+
+            // Touch swipe
+            var txStart = 0;
+            if (container) {
+                container.addEventListener('touchstart', function (e) { txStart = e.touches[0].clientX; }, { passive: true });
+                container.addEventListener('touchend', function (e) {
+                    var diff = txStart - e.changedTouches[0].clientX;
+                    if (Math.abs(diff) > 50) rcNav(diff > 0 ? 1 : -1);
+                }, { passive: true });
+            }
+
+            // Resize
+            window.addEventListener('resize', update);
+
+            // Init
+            update();
+        })();
     </script>
+
+
+
+
+
+
+
 
     <!-- CTA Section -->
     <section class="py-24 bg-gradient-to-r from-gray-800 via-gray-700 to-gray-900 relative overflow-hidden">
@@ -457,14 +424,19 @@
                 Begin Your Engineering Excellence Journey
             </h2>
             <p class="text-xl text-white/80 mb-10 max-w-2xl mx-auto">
-                Join our community of innovators and become part of UPHSD DALTA's College of Engineering, Architecture, and Technology legacy.
+                Join our community of innovators and become part of UPHSD DALTA's College of Engineering, Architecture, and
+                Technology legacy.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 {{-- CTA Enroll button uses bold tangerine style --}}
-                <a href="{{ route('register') }}" style="padding: 14px 32px; background: #FF6B00; color: white; font-weight: 600; border-radius: 8px; text-decoration: none; display: inline-block; transition: all 0.3s ease; border: none; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 107, 0, 0.2);" onmouseover="this.style.background='#E55D00'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(255, 107, 0, 0.3)';" onmouseout="this.style.background='#FF6B00'; this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(255, 107, 0, 0.2)';">
+                <a href="{{ route('register') }}"
+                    style="padding: 14px 32px; background: #FF6B00; color: white; font-weight: 600; border-radius: 8px; text-decoration: none; display: inline-block; transition: all 0.3s ease; border: none; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 107, 0, 0.2);"
+                    onmouseover="this.style.background='#E55D00'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(255, 107, 0, 0.3)';"
+                    onmouseout="this.style.background='#FF6B00'; this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(255, 107, 0, 0.2)';">
                     Enroll Now
                 </a>
-                <a href="{{ route('view.programs') }}" class="px-8 py-4 bg-white/10 text-white font-bold rounded-xl hover:bg-white/30 hover:shadow-2xl hover:shadow-white/20 transition-all duration-300 border border-white/30 hover:border-white hover:scale-110">
+                <a href="{{ route('view.programs') }}"
+                    class="px-8 py-4 bg-white/10 text-white font-bold rounded-xl hover:bg-white/30 hover:shadow-2xl hover:shadow-white/20 transition-all duration-300 border border-white/30 hover:border-white hover:scale-110">
                     Learn More
                 </a>
             </div>

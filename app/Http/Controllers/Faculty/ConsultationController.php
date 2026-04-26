@@ -9,10 +9,14 @@ use App\Models\Consultation;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
+use App\Services\ConsultationService;
 use Carbon\Carbon;
 
 class ConsultationController extends Controller
 {
+    public function __construct(
+        protected ConsultationService $consultationService
+    ) {}
     /**
      * Show all consultations for the faculty member.
      */
@@ -98,16 +102,19 @@ class ConsultationController extends Controller
             'rejection_reason' => 'required|string|min:10|max:500',
         ]);
 
-        $consultation->update([
-            'status' => 'rejected',
-            'rejection_reason' => $validated['rejection_reason'],
-            'rejected_by' => $user->id,
-            'rejected_at' => now(),
-        ]);
+        try {
+            $this->consultationService->rejectConsultation(
+                $consultation->id,
+                $user->id,
+                $validated['rejection_reason']
+            );
 
-        return redirect()
-            ->route('faculty.consultations.show', $consultation->id)
-            ->with('success', 'Consultation rejected successfully.');
+            return redirect()
+                ->route('faculty.consultations.show', $consultation->id)
+                ->with('success', 'Consultation rejected successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
     }
 
     /**
@@ -137,13 +144,15 @@ class ConsultationController extends Controller
             abort(403, 'Unauthorized access');
         }
 
-        $consultation->update([
-            'status' => 'approved',
-        ]);
+        try {
+            $this->consultationService->approveConsultation($consultation->id, $user->id);
 
-        return redirect()
-            ->route('faculty.consultations.show', $consultation->id)
-            ->with('success', 'Consultation approved. You can now schedule a date and time.');
+            return redirect()
+                ->route('faculty.consultations.show', $consultation->id)
+                ->with('success', 'Consultation approved. You can now schedule a date and time.');
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
     }
 
     /**
@@ -185,15 +194,24 @@ class ConsultationController extends Controller
             $validated['scheduled_date'] . ' ' . $validated['scheduled_time']
         );
 
-        $consultation->update([
-            'status' => 'scheduled',
-            'scheduled_at' => $scheduledAt,
-            'location' => $validated['location'],
-        ]);
+        try {
+            // Find a slot that matches the date and time, or create one if none exists?
+            // Actually, the Faculty controller doesn't use the Slot system as strictly as the Advisor one.
+            // But I should try to find a slot to keep it consistent.
+            
+            $this->consultationService->scheduleConsultationDirectly(
+                $consultation->id,
+                $user->id,
+                $scheduledAt,
+                $validated['location']
+            );
 
-        return redirect()
-            ->route('faculty.consultations.show', $consultation->id)
-            ->with('success', 'Consultation scheduled successfully.');
+            return redirect()
+                ->route('faculty.consultations.show', $consultation->id)
+                ->with('success', 'Consultation scheduled successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
     }
 
     /**
@@ -235,14 +253,20 @@ class ConsultationController extends Controller
             $validated['scheduled_date'] . ' ' . $validated['scheduled_time']
         );
 
-        $consultation->update([
-            'scheduled_at' => $scheduledAt,
-            'location' => $validated['location'],
-        ]);
+        try {
+            $this->consultationService->scheduleConsultationDirectly(
+                $consultation->id,
+                $user->id,
+                $scheduledAt,
+                $validated['location']
+            );
 
-        return redirect()
-            ->route('faculty.consultations.show', $consultation->id)
-            ->with('success', 'Consultation rescheduled successfully.');
+            return redirect()
+                ->route('faculty.consultations.show', $consultation->id)
+                ->with('success', 'Consultation rescheduled successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
     }
 
     /**
@@ -256,14 +280,15 @@ class ConsultationController extends Controller
             abort(403, 'Unauthorized access');
         }
 
-        $consultation->update([
-            'status' => 'completed',
-            'completed_at' => now(),
-        ]);
+        try {
+            $this->consultationService->completeConsultation($consultation->id, $user->id);
 
-        return redirect()
-            ->route('faculty.consultations.show', $consultation->id)
-            ->with('success', 'Consultation marked as completed.');
+            return redirect()
+                ->route('faculty.consultations.show', $consultation->id)
+                ->with('success', 'Consultation marked as completed.');
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
     }
 
     /**

@@ -25,6 +25,9 @@
 
             <!-- Settings Icons & Hamburger Menu -->
             <div class="flex items-center gap-4 sm:gap-6">
+                <!-- Notification Bell -->
+                <x-notification-bell />
+
                 <!-- Profile Icon (Desktop) -->
                 <a href="{{ route('profile.edit') }}"
                     class="hidden sm:flex items-center justify-center w-10 h-10 bg-gradient-to-br from-orange-600 to-orange-700 rounded-lg text-white text-xs font-bold shadow-sm hover:shadow-md transition-all hover:from-orange-700 hover:to-orange-800"

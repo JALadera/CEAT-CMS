@@ -15,23 +15,23 @@
         <!-- Filter Tabs -->
         <div class="mb-6 border-b border-gray-200 dark:border-gray-700">
             <nav class="flex space-x-8 overflow-x-auto" aria-label="Tabs">
-                <a href="{{ route('advisor.consultations.index') }}"
+                <a href="{{ route('faculty.consultations.index') }}"
                     class="@if(!$selectedStatus) border-indigo-500 text-indigo-600 @else border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 @endif whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
                     All
                 </a>
-                <a href="{{ route('advisor.consultations.index', ['status' => 'pending']) }}"
+                <a href="{{ route('faculty.consultations.index', ['status' => 'pending']) }}"
                     class="@if($selectedStatus === 'pending') border-indigo-500 text-indigo-600 @else border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 @endif whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
                     Pending
                 </a>
-                <a href="{{ route('advisor.consultations.index', ['status' => 'approved']) }}"
+                <a href="{{ route('faculty.consultations.index', ['status' => 'approved']) }}"
                     class="@if($selectedStatus === 'approved') border-indigo-500 text-indigo-600 @else border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 @endif whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
                     Approved
                 </a>
-                <a href="{{ route('advisor.consultations.index', ['status' => 'scheduled']) }}"
+                <a href="{{ route('faculty.consultations.index', ['status' => 'scheduled']) }}"
                     class="@if($selectedStatus === 'scheduled') border-indigo-500 text-indigo-600 @else border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 @endif whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
                     Scheduled
                 </a>
-                <a href="{{ route('advisor.consultations.index', ['status' => 'completed']) }}"
+                <a href="{{ route('faculty.consultations.index', ['status' => 'completed']) }}"
                     class="@if($selectedStatus === 'completed') border-indigo-500 text-indigo-600 @else border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 @endif whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
                     Completed
                 </a>
@@ -103,13 +103,13 @@
 
                 <!-- Actions -->
                 <div class="mt-4 flex flex-wrap gap-3">
-                    <a href="{{ route('advisor.consultations.show', $consultation->id) }}"
+                    <a href="{{ route('faculty.consultations.show', $consultation->id) }}"
                         class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
                         View Details
                     </a>
 
                     @if($consultation->isPending())
-                    <form action="{{ route('advisor.consultations.approve', $consultation->id) }}" method="POST"
+                    <form action="{{ route('faculty.consultations.approve', $consultation->id) }}" method="POST"
                         class="inline">
                         @csrf
                         <button type="submit"
@@ -121,7 +121,7 @@
                             Approve
                         </button>
                     </form>
-                    <a href="{{ route('advisor.consultations.reject-form', $consultation->id) }}"
+                    <a href="{{ route('faculty.consultations.reject-form', $consultation->id) }}"
                         class="inline-flex items-center px-3 py-2 border border-red-300 dark:border-red-600 rounded-md text-sm font-medium text-red-700 dark:text-red-300 bg-white dark:bg-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20">
                         <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -130,7 +130,7 @@
                         Reject
                     </a>
                     @elseif($consultation->isApproved())
-                    <a href="{{ route('advisor.consultations.schedule-form', $consultation->id) }}"
+                    <a href="{{ route('faculty.consultations.schedule-form', $consultation->id) }}"
                         class="inline-flex items-center px-3 py-2 border border-transparent rounded-md text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700">
                         <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -140,7 +140,7 @@
                         Schedule
                     </a>
                     @elseif($consultation->isScheduled())
-                    <a href="{{ route('advisor.consultations.reschedule-form', $consultation->id) }}"
+                    <a href="{{ route('faculty.consultations.reschedule-form', $consultation->id) }}"
                         class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
                         <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -149,7 +149,7 @@
                         </svg>
                         Reschedule
                     </a>
-                    <form action="{{ route('advisor.consultations.complete', $consultation->id) }}" method="POST"
+                    <form action="{{ route('faculty.consultations.complete', $consultation->id) }}" method="POST"
                         class="inline">
                         @csrf
                         <button type="submit"
@@ -164,7 +164,7 @@
                     @endif
 
                     @if($consultation->canBeCancelled())
-                    <form action="{{ route('advisor.consultations.cancel', $consultation->id) }}" method="POST"
+                    <form action="{{ route('faculty.consultations.cancel', $consultation->id) }}" method="POST"
                         class="inline" onsubmit="return confirm('Cancel this consultation?');">
                         @csrf
                         <button type="submit"

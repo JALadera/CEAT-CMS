@@ -7,6 +7,11 @@ namespace App\Services;
 use App\Models\Consultation;
 use App\Models\AdvisorAvailabilitySlot;
 use App\Models\User;
+use App\Notifications\Advisor\NewConsultationRequestNotification;
+use App\Notifications\Consultations\ConsultationApprovedNotification;
+use App\Notifications\Consultations\ConsultationRejectedNotification;
+use App\Notifications\Consultations\ConsultationRequestedNotification;
+use App\Notifications\Consultations\ConsultationScheduledNotification;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Carbon\Carbon;
 use Exception;
@@ -85,7 +90,7 @@ class ConsultationService
             throw new Exception("Only pending consultations can be approved.");
         }
 
-        $consultation->update(['status' => 'approved']);
+        $consultation->markAsApproved();
 
         activity()
             ->performedOn($consultation)
@@ -110,12 +115,7 @@ class ConsultationService
             throw new Exception("Only pending consultations can be rejected.");
         }
 
-        $consultation->update([
-            'status' => 'rejected',
-            'rejection_reason' => $reason,
-            'rejected_at' => now(),
-            'rejected_by' => $advisorId,
-        ]);
+        $consultation->markAsRejected($reason);
 
         activity()
             ->performedOn($consultation)
@@ -157,11 +157,36 @@ class ConsultationService
         $slot->update(['status' => 'booked']);
 
         // Schedule the consultation
-        $consultation->update([
-            'status' => 'scheduled',
-            'scheduled_at' => $slot->start_time,
-            'location' => $location ?? $slot->location,
-        ]);
+        $consultation->location = $location ?? $slot->location;
+        $consultation->scheduled_at = $slot->start_time;
+        $consultation->markAsScheduled();
+
+        activity()
+            ->performedOn($consultation)
+            ->causedBy(User::find($advisorId))
+            ->log('Consultation scheduled');
+
+        return $consultation;
+    }
+
+    /**
+     * Schedule a consultation directly with date/time (used by Faculty controller).
+     */
+    public function scheduleConsultationDirectly(
+        int $consultationId,
+        int $advisorId,
+        Carbon $scheduledAt,
+        string $location
+    ): Consultation {
+        $consultation = Consultation::findOrFail($consultationId);
+
+        if ($consultation->advisor_id !== $advisorId) {
+            throw new Exception("Advisor can only schedule their own consultations.");
+        }
+
+        $consultation->scheduled_at = $scheduledAt;
+        $consultation->location = $location;
+        $consultation->markAsScheduled();
 
         activity()
             ->performedOn($consultation)
@@ -215,10 +240,9 @@ class ConsultationService
         $newSlot->update(['status' => 'booked']);
 
         // Update consultation
-        $consultation->update([
-            'scheduled_at' => $newSlot->start_time,
-            'location' => $location ?? $newSlot->location,
-        ]);
+        $consultation->location = $location ?? $newSlot->location;
+        $consultation->scheduled_at = $newSlot->start_time;
+        $consultation->markAsScheduled();
 
         activity()
             ->performedOn($consultation)
@@ -280,7 +304,7 @@ class ConsultationService
             throw new Exception("Only scheduled consultations can be marked as completed.");
         }
 
-        $consultation->update(['status' => 'completed']);
+        $consultation->markAsCompleted();
 
         activity()
             ->performedOn($consultation)

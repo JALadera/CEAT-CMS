@@ -35,7 +35,7 @@ class NewConsultationRequestNotification extends Notification implements ShouldQ
             ->line("Title: {$this->consultation->title}")
             ->line("Category: {$this->consultation->category}")
             ->line("Description: {$this->consultation->description}")
-            ->action('Review Request', route('advisor.consultations.show', $this->consultation))
+            ->action('Review Request', route('faculty.consultations.show', $this->consultation))
             ->line('Please review and respond to this request at your earliest convenience.');
     }
 
@@ -46,7 +46,7 @@ class NewConsultationRequestNotification extends Notification implements ShouldQ
             'consultation_id' => $this->consultation->id,
             'title' => 'New Consultation Request',
             'message' => "New consultation request from {$this->consultation->student->name}: {$this->consultation->title}",
-            'url' => route('advisor.consultations.show', $this->consultation),
+            'url' => route('faculty.consultations.show', $this->consultation),
         ]);
     }
 }

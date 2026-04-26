@@ -18,7 +18,7 @@ export default {
             colors: {
                 // Tangerine palette — new primary brand color (orange)
                 'tangerine': {
-                    50:  '#FFF5EB',
+                    50: '#FFF5EB',
                     100: '#FFE8D1',
                     200: '#FFD1A3',
                     300: '#FFB066',
@@ -29,6 +29,19 @@ export default {
                     800: '#993D00',
                     900: '#662900',
                     950: '#331400',
+                },
+                'gray': {
+                    50: '#f9fafb',
+                    100: '#f3f4f6',
+                    200: '#e5e7eb',
+                    300: '#d1d5db',
+                    400: '#9ca3af',
+                    500: '#6b7280',
+                    600: '#4b5563',
+                    700: '#374151',
+                    800: '#1f2937',
+                    900: '#111827',
+                    950: '#030712',
                 },
                 // Legacy maroon palette — kept for authenticated views
                 'maroon': {

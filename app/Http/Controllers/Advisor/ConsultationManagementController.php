@@ -43,7 +43,7 @@ class ConsultationManagementController extends Controller
             ->onDate(now())
             ->get();
 
-        return view('advisor.consultations.dashboard', [
+        return view('faculty.consultations.dashboard', [
             'stats' => $stats,
             'pendingConsultations' => $pendingConsultations,
             'upcomingConsultations' => $upcomingConsultations,
@@ -64,7 +64,7 @@ class ConsultationManagementController extends Controller
             15
         );
 
-        return view('advisor.consultations.index', [
+        return view('faculty.consultations.index', [
             'consultations' => $consultations,
             'selectedStatus' => $status,
         ]);
@@ -79,7 +79,7 @@ class ConsultationManagementController extends Controller
 
         $consultation->load(['student', 'advisor', 'rejectedBy']);
 
-        return view('advisor.consultations.show', [
+        return view('faculty.consultations.show', [
             'consultation' => $consultation,
         ]);
     }
@@ -95,7 +95,7 @@ class ConsultationManagementController extends Controller
             $this->consultationService->approveConsultation($consultation->id, auth()->id());
 
             return redirect()
-                ->route('advisor.consultations.show', $consultation->id)
+                ->route('faculty.consultations.show', $consultation->id)
                 ->with('success', 'Consultation approved successfully!');
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());
@@ -109,7 +109,7 @@ class ConsultationManagementController extends Controller
     {
         $this->authorize('reject', $consultation);
 
-        return view('advisor.consultations.reject', [
+        return view('faculty.consultations.reject', [
             'consultation' => $consultation,
         ]);
     }
@@ -133,7 +133,7 @@ class ConsultationManagementController extends Controller
             );
 
             return redirect()
-                ->route('advisor.consultations.index')
+                ->route('faculty.consultations.index')
                 ->with('success', 'Consultation rejected successfully.');
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());
@@ -155,7 +155,7 @@ class ConsultationManagementController extends Controller
             'available'
         );
 
-        return view('advisor.consultations.schedule', [
+        return view('faculty.consultations.schedule', [
             'consultation' => $consultation,
             'availableSlots' => $availableSlots,
         ]);
@@ -182,7 +182,7 @@ class ConsultationManagementController extends Controller
             );
 
             return redirect()
-                ->route('advisor.consultations.show', $consultation->id)
+                ->route('faculty.consultations.show', $consultation->id)
                 ->with('success', 'Consultation scheduled successfully!');
         } catch (\Exception $e) {
             return back()
@@ -206,7 +206,7 @@ class ConsultationManagementController extends Controller
             'available'
         );
 
-        return view('advisor.consultations.reschedule', [
+        return view('faculty.consultations.reschedule', [
             'consultation' => $consultation,
             'availableSlots' => $availableSlots,
         ]);
@@ -233,7 +233,7 @@ class ConsultationManagementController extends Controller
             );
 
             return redirect()
-                ->route('advisor.consultations.show', $consultation->id)
+                ->route('faculty.consultations.show', $consultation->id)
                 ->with('success', 'Consultation rescheduled successfully!');
         } catch (\Exception $e) {
             return back()
@@ -253,7 +253,7 @@ class ConsultationManagementController extends Controller
             $this->consultationService->completeConsultation($consultation->id, auth()->id());
 
             return redirect()
-                ->route('advisor.consultations.show', $consultation->id)
+                ->route('faculty.consultations.show', $consultation->id)
                 ->with('success', 'Consultation marked as completed.');
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());
@@ -271,7 +271,7 @@ class ConsultationManagementController extends Controller
             $this->consultationService->cancelConsultation($consultation->id, auth()->id());
 
             return redirect()
-                ->route('advisor.consultations.show', $consultation->id)
+                ->route('faculty.consultations.show', $consultation->id)
                 ->with('success', 'Consultation cancelled successfully.');
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());
@@ -290,7 +290,7 @@ class ConsultationManagementController extends Controller
             ->orderBy('start_time', 'desc')
             ->paginate(15);
 
-        return view('advisor.consultations.availability.index', [
+        return view('faculty.consultations.availability.index', [
             'slots' => $slots,
         ]);
     }
@@ -300,7 +300,7 @@ class ConsultationManagementController extends Controller
      */
     public function createSlotForm(): View
     {
-        return view('advisor.consultations.availability.create');
+        return view('faculty.consultations.availability.create');
     }
 
     /**
@@ -336,7 +336,7 @@ class ConsultationManagementController extends Controller
                 );
 
                 return redirect()
-                    ->route('advisor.consultations.availability.index')
+                    ->route('faculty.consultations.availability.index')
                     ->with('success', 'Recurring availability slots created successfully!');
             } catch (\Exception $e) {
                 return back()
@@ -360,7 +360,7 @@ class ConsultationManagementController extends Controller
                 );
 
                 return redirect()
-                    ->route('advisor.consultations.availability.index')
+                    ->route('faculty.consultations.availability.index')
                     ->with('success', 'Availability slots created successfully!');
             } catch (\Exception $e) {
                 return back()
@@ -380,7 +380,7 @@ class ConsultationManagementController extends Controller
             abort(403);
         }
 
-        return view('advisor.consultations.availability.edit', [
+        return view('faculty.consultations.availability.edit', [
             'slot' => $slot,
         ]);
     }
@@ -411,7 +411,7 @@ class ConsultationManagementController extends Controller
             );
 
             return redirect()
-                ->route('advisor.consultations.availability.index')
+                ->route('faculty.consultations.availability.index')
                 ->with('success', 'Availability slot updated successfully!');
         } catch (\Exception $e) {
             return back()
@@ -434,7 +434,7 @@ class ConsultationManagementController extends Controller
             $this->consultationService->deleteAvailabilitySlot($slot->id, $advisor->id);
 
             return redirect()
-                ->route('advisor.consultations.availability.index')
+                ->route('faculty.consultations.availability.index')
                 ->with('success', 'Availability slot deleted successfully.');
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());

@@ -6,7 +6,7 @@
         <!-- Header -->
         <div class="mb-6 flex justify-between items-start">
             <div>
-                <a href="{{ route('advisor.consultations.index') }}"
+                <a href="{{ route('faculty.consultations.index') }}"
                     class="text-indigo-600 hover:text-indigo-700 text-sm font-medium">← Back to Requests</a>
                 <h1 class="text-3xl font-bold text-gray-900 dark:text-white mt-2">{{ $consultation->title }}</h1>
             </div>
@@ -103,7 +103,7 @@
             <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Actions</h3>
             <div class="flex flex-wrap gap-4">
                 @if($consultation->isPending())
-                <form action="{{ route('advisor.consultations.approve', $consultation->id) }}" method="POST"
+                <form action="{{ route('faculty.consultations.approve', $consultation->id) }}" method="POST"
                     class="inline">
                     @csrf
                     <button type="submit"
@@ -116,7 +116,7 @@
                     </button>
                 </form>
 
-                <a href="{{ route('advisor.consultations.reject-form', $consultation->id) }}"
+                <a href="{{ route('faculty.consultations.reject-form', $consultation->id) }}"
                     class="inline-flex items-center px-4 py-2 border border-red-300 dark:border-red-600 text-base font-medium rounded-md text-red-700 dark:text-red-300 bg-white dark:bg-gray-700 hover:bg-red-50 dark:hover:bg-red-900/20">
                     <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
@@ -126,7 +126,7 @@
                 </a>
 
                 @elseif($consultation->isApproved())
-                <a href="{{ route('advisor.consultations.schedule-form', $consultation->id) }}"
+                <a href="{{ route('faculty.consultations.schedule-form', $consultation->id) }}"
                     class="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700">
                     <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -137,7 +137,7 @@
                 </a>
 
                 @elseif($consultation->isScheduled())
-                <a href="{{ route('advisor.consultations.reschedule-form', $consultation->id) }}"
+                <a href="{{ route('faculty.consultations.reschedule-form', $consultation->id) }}"
                     class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 text-base font-medium rounded-md text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
                     <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -147,7 +147,7 @@
                     Reschedule
                 </a>
 
-                <form action="{{ route('advisor.consultations.complete', $consultation->id) }}" method="POST"
+                <form action="{{ route('faculty.consultations.complete', $consultation->id) }}" method="POST"
                     class="inline" onsubmit="return confirm('Mark this consultation as completed?');">
                     @csrf
                     <button type="submit"
@@ -162,7 +162,7 @@
                 @endif
 
                 @if($consultation->canBeCancelled())
-                <form action="{{ route('advisor.consultations.cancel', $consultation->id) }}" method="POST"
+                <form action="{{ route('faculty.consultations.cancel', $consultation->id) }}" method="POST"
                     class="inline" onsubmit="return confirm('Are you sure you want to cancel this consultation?');">
                     @csrf
                     <button type="submit"

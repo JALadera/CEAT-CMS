@@ -39,7 +39,7 @@ class NavigationComposer
             'items' => [
                 ['label' => 'Rules & Regulations', 'url' => '/student/rules'],
                 ['label' => 'Downloadables', 'url' => '/downloads'],
-                ['label' => 'Student Portal', 'url' => '/student/portal'],
+                ['label' => 'Student Portal', 'url' => 'https://perpetualdalta.edu.ph/'],
             ],
         ],
         'News' => '/news', // Single link (no dropdown)

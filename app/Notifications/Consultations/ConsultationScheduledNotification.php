@@ -49,7 +49,7 @@ class ConsultationScheduledNotification extends Notification implements ShouldQu
             'type' => 'consultation_scheduled',
             'consultation_id' => $this->consultation->id,
             'title' => 'Consultation Scheduled',
-            'message' => "Your consultation is scheduled for {$this->consultation->scheduled_at->format('M d, Y at h:i A')}",
+            'message' => "Your consultation is scheduled for {$this->consultation->scheduled_at->format('M d, Y \a\t h:i A')}",
             'url' => route('student.consultations.show', $this->consultation),
         ]);
     }

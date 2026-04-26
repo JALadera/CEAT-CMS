@@ -298,7 +298,7 @@ class Consultation extends Model
      */
     public function markAsScheduled(): void
     {
-        $this->status = 'approved';
+        $this->status = 'scheduled';
         $this->save();
         \App\Events\Consultations\ConsultationScheduled::dispatch($this);
     }

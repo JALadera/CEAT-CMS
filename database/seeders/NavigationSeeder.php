@@ -120,7 +120,7 @@ class NavigationSeeder extends Seeder
                     ],
                     [
                         'label' => 'Student Portal',
-                        'url' => '/student/portal',
+                        'url' => 'https://perpetualdalta.edu.ph/',
                         'icon' => 'globe-alt',
                         'sort_order' => 3,
                     ],
